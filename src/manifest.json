@@ -1,0 +1,58 @@
+[
+  {
+    "file": "src/guard.js",
+    "section": "guard"
+  },
+  {
+    "file": "src/config.js",
+    "section": "config"
+  },
+  {
+    "file": "src/utils/index.js",
+    "section": "utils"
+  },
+  {
+    "file": "src/identity.js",
+    "section": "identity"
+  },
+  {
+    "file": "src/dom-media.js",
+    "section": "dom-media"
+  },
+  {
+    "file": "src/graphql.js",
+    "section": "graphql"
+  },
+  {
+    "file": "src/parse.js",
+    "section": "parse"
+  },
+  {
+    "file": "src/records.js",
+    "section": "records"
+  },
+  {
+    "file": "src/download.js",
+    "section": "download"
+  },
+  {
+    "file": "src/toast.js",
+    "section": "toast"
+  },
+  {
+    "file": "src/buttons.js",
+    "section": "buttons"
+  },
+  {
+    "file": "src/menu.js",
+    "section": "menu"
+  },
+  {
+    "file": "src/styles.js",
+    "section": "styles"
+  },
+  {
+    "file": "src/boot.js",
+    "section": "boot"
+  }
+]
