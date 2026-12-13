@@ -222,12 +222,50 @@
   // 这样即便用户清站点数据、换 Chrome 版本，记录仍在油猴扩展里。
   // ==================================================================
   window.addEventListener('message', (event) => {
-    const data = event.data
+    // 只认同源页面发来的消息：别的来源（或页面里的第三方脚本）不能伪造「已下载」
+    if (event.origin !== location.origin) {
+      return;
+    }
+    const data = event.data;
     if (!data || data.source !== 'dsh-x-media-download' || data.type !== 'merge-records') {
       return;
     }
+    const incoming = data.records;
+    if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) {
+      return;
+    }
+    const ids = Object.keys(incoming);
+    if (ids.length === 0 || ids.length > 5000) {
+      return;
+    }
+    // 只收记录表认识的字段，别让外部塞进任意形状
+    const clean = {};
+    ids.forEach(id => {
+      if (!/^\d{6,25}$/.test(id)) {
+        return;
+      }
+      const rec = incoming[id];
+      if (!rec || typeof rec !== 'object') {
+        return;
+      }
+      const files = (Array.isArray(rec.files) ? rec.files : [])
+        .filter(f => f && typeof f.name === 'string' && f.name.length > 0)
+        .slice(0, 40)
+        .map(f => ({ name: f.name, bytes: Number(f.bytes) || 0 }));
+      clean[id] = {
+        tweetId: id,
+        handle: String(rec.handle || ''),
+        kind: 'post',
+        files,
+        savedAt: typeof rec.savedAt === 'string' ? rec.savedAt : null,
+        source: 'browser',
+      };
+    });
+    if (Object.keys(clean).length === 0) {
+      return;
+    }
     try {
-      const count = Records.importFrom(JSON.stringify(data.records || {}));
+      const count = Records.importFrom(JSON.stringify(clean));
       if (count > 0) {
         Toast.show('已接收 ' + count + ' 条下载记录（来自 DSH 插件）');
       }

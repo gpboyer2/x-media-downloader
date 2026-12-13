@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         [X媒体下载] 帖子 / 评论 一键下载
 // @namespace    http://tampermonkey.net/
-// @version      1.2.0
+// @version      1.2.1
 // @description  在每条 X 帖子与评论右上角（收藏星标旁）加一个下载按钮：点帖子只下该帖自己的图片/视频，点某条评论只下那条评论自己的媒体；下载过的按钮自动变成 ✓，记录存在油猴存储里，可导出/恢复
 // @author       You
 // @match        https://x.com/*
