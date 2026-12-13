@@ -1,6 +1,6 @@
 {
   "name": "x-media-downloader",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "X 帖子/评论一键下载的油猴脚本：源码按职责拆在 src/，构建成单文件 .user.js",
   "type": "module",
